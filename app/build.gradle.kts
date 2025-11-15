@@ -1,0 +1,57 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    namespace = "com.example.mini_projet"
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = "com.example.mini_projet"
+        minSdk = 30
+        targetSdk = 36
+        versionCode = 1
+        versionName = "1.0"
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+
+    implementation(libs.appcompat)
+    implementation(libs.material)
+    implementation(libs.activity)
+    implementation(libs.constraintlayout)
+    testImplementation(libs.junit)
+    androidTestImplementation(libs.ext.junit)
+    androidTestImplementation(libs.espresso.core)
+    implementation("com.google.android.gms:play-services-maps:18.2.0")
+// For Google Maps
+    implementation("com.google.android.material:material:1.12.0")
+// For Material components
+    implementation("de.hdodenhof:circleimageview:3.1.0")
+// For circular profile image
+    implementation("com.google.android.gms:play-services-maps:19.0.0")
+// Use the latest version available in 2025
+    implementation("org.osmdroid:osmdroid-android:6.1.18")
+// latest 2025
+// (optional) for better tile caching
+    implementation("org.osmdroid:osmdroid-wms:6.1.18")
+    implementation("org.osmdroid:osmdroid-android:6.1.15")
+}
+
